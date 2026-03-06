@@ -1,0 +1,3 @@
+{
+  "body": "{\"meeting_title\": \"Weekly Engineering Sync\", \"transcript\": \"Today we discussed the migration to AWS Bedrock for our AI workloads. The team raised concerns about API Gateway latency issues we've been experiencing. Sarah proposed implementing Redis caching to improve performance. We decided to proceed with a Redis proof of concept next sprint. DevOps will configure the test environment. Backend team needs to measure current API Gateway latency under load this week. We also need to confirm which Bedrock model to use for the summarization prototype. There's some uncertainty around our current API performance baseline which could be a blocker.\"}"
+}

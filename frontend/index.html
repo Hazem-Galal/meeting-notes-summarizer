@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Notes Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Meeting Notes Summarizer</h1>
+            <p class="subtitle">Transform your meeting transcripts into structured summaries with AI</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="meetingTitle">Meeting Title (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="meetingTitle" 
+                        placeholder="e.g., Weekly Engineering Sync"
+                        class="input-field"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transcript">Meeting Transcript *</label>
+                    <textarea 
+                        id="transcript" 
+                        placeholder="Paste your meeting notes or transcript here...&#10;&#10;Example:&#10;Today we discussed the new feature launch. Sarah will lead the design sprint starting next Monday. We identified a potential risk with the API integration timeline. Mike needs to confirm the backend capacity by Friday."
+                        class="textarea-field"
+                        rows="10"
+                    ></textarea>
+                    <div class="char-count">
+                        <span id="charCount">0</span> / 100,000 characters
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="saveToS3">
+                        <span>💾 Save transcript and summary to S3</span>
+                    </label>
+                    <small style="color: var(--text-secondary); margin-left: 26px; display: block; margin-top: 4px;">
+                        Requires S3 bucket configured in Lambda
+                    </small>
+                </div>
+
+                <div class="button-group">
+                    <button id="summarizeBtn" class="btn btn-primary">
+                        <span class="btn-text">Generate Summary</span>
+                        <span class="btn-loader" style="display: none;">
+                            <span class="spinner"></span> Processing...
+                        </span>
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                    <button id="sampleBtn" class="btn btn-secondary">Load Sample</button>
+                </div>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <h2>📊 Meeting Summary</h2>
+                    <button id="copyBtn" class="btn btn-small">Copy JSON</button>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <h3>📌 Meeting Title</h3>
+                        <p id="summaryTitle" class="summary-content"></p>
+                    </div>
+
+                    <div class="summary-item">
+                        <h3>📋 Executive Summary</h3>
+                        <p id="executiveSummary" class="summary-content"></p>
+                    </div>
+
+                    <div class="summary-item">
+                        <h3>💬 Key Discussion Points</h3>
+                        <ul id="discussionPoints" class="summary-list"></ul>
+                    </div>
+
+                    <div class="summary-item">
+                        <h3>✅ Decisions Made</h3>
+                        <ul id="decisions" class="summary-list"></ul>
+                    </div>
+
+                    <div class="summary-item">
+                        <h3>🎯 Action Items</h3>
+                        <div id="actionItems" class="action-items"></div>
+                    </div>
+
+                    <div class="summary-item" id="risksSection" style="display: none;">
+                        <h3>⚠️ Risks / Blockers</h3>
+                        <ul id="risks" class="summary-list"></ul>
+                    </div>
+
+                    <div class="summary-item" id="followUpSection" style="display: none;">
+                        <h3>🔄 Follow-up Topics</h3>
+                        <ul id="followUp" class="summary-list"></ul>
+                    </div>
+                </div>
+
+                <div class="export-buttons">
+                    <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+                    <button id="exportTextBtn" class="btn btn-secondary">Export Text</button>
+                </div>
+            </div>
+
+            <div id="s3StorageSection" class="result-section" style="display: none;">
+                <h2>💾 S3 Storage</h2>
+                <div class="s3-storage-card">
+                    <div class="summary-item">
+                        <h3>📄 Transcript Location</h3>
+                        <div class="s3-path" id="s3TranscriptKey"></div>
+                    </div>
+                    <div class="summary-item" style="margin-top: 20px;">
+                        <h3>📊 Summary Location</h3>
+                        <div class="s3-path" id="s3SummaryKey"></div>
+                    </div>
+                    <p style="margin-top: 15px; color: #92400e; font-size: 0.9rem;">
+                        ✅ Files successfully saved to Amazon S3
+                    </p>
+                </div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <h3>❌ Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by AWS Bedrock (Claude 3 Haiku) | Built with ❤️</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

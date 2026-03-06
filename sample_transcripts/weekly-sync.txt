@@ -1,0 +1,37 @@
+Weekly Engineering Sync - March 6, 2026
+
+Attendees: Sarah (Engineering Lead), Mike (DevOps), Jessica (Backend Engineer), Tom (Product Manager)
+
+Sarah: Let's start with the AI migration update. We've been evaluating AWS Bedrock for our summarization features.
+
+Mike: I've been looking into the infrastructure requirements. Bedrock integration looks straightforward, but I'm concerned about our current API Gateway latency issues. We're seeing 500ms+ response times during peak hours.
+
+Jessica: I've been investigating that. The bottleneck seems to be our database queries. We're making redundant calls that could be cached.
+
+Sarah: Good point. What's your recommendation?
+
+Jessica: I propose we implement Redis caching for frequently accessed data. It should reduce our API response times significantly.
+
+Tom: How long would that take to implement?
+
+Mike: If we do a proof of concept first, I'd say one sprint to validate, then another sprint for full implementation.
+
+Sarah: Okay, let's make a decision. We'll proceed with the Redis POC next sprint. Mike, can you set up the test environment?
+
+Mike: Yes, I'll have it ready by next week.
+
+Sarah: Jessica, I need you to establish a performance baseline. Measure our current API Gateway latency under various load conditions this week.
+
+Jessica: Will do. I'll have the metrics ready for our next meeting.
+
+Tom: What about the Bedrock model selection? Have we decided which one to use?
+
+Sarah: Not yet. That's still open. We need to test Claude 3 Haiku versus Sonnet for our use case.
+
+Mike: One concern - we don't have a clear baseline for our current API performance. That could block our ability to measure improvement.
+
+Sarah: Good catch. Jessica, make that baseline measurement your top priority.
+
+Tom: Let's follow up on the caching results and Bedrock model selection in next week's meeting.
+
+Sarah: Agreed. Anything else? No? Okay, we're done. Thanks everyone.
